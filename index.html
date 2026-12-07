@@ -113,7 +113,6 @@
     .prob-track { width: 100%; height: 8px; background: #27272a; border-radius: 9999px; overflow: hidden; display: flex; }
     .prob-fill { height: 100%; background: #f4f4f5; transition: width 0.2s ease-out; }
 
-    /* WebView-Safe 1:1 Square Stage */
     .board-stage { display: flex; align-items: stretch; gap: 8px; width: 100%; }
     .eval-bar-vertical {
       width: 22px; background-color: #181714; border: 1px solid #383530; border-radius: 10px;
@@ -128,35 +127,26 @@
       position: absolute; left: 50%; transform: translateX(-50%);
       font-size: 8px; font-weight: 900; z-index: 6; pointer-events: none;
     }
-    .board-aspect-box {
+    .board-wrapper {
       position: relative;
       flex: 1;
-      width: 100%;
-    }
-    .board-aspect-box::before {
-      content: "";
-      display: block;
-      padding-top: 100%;
-    }
-    .board-wrapper {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background-color: #739552;
+      background-color: #1c1a17;
       box-shadow: 0 14px 24px rgba(0,0,0,0.65);
       touch-action: manipulation;
     }
     .squares-grid {
       display: grid;
-      grid-template-columns: repeat(8, 12.5%);
-      grid-template-rows: repeat(8, 12.5%);
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
       width: 100%;
       height: 100%;
       position: relative;
       z-index: 1;
     }
-    .square { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; width: 100%; height: 100%; }
+    .square { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .square-light { background-color: #ebecd0; }
     .square-dark { background-color: #739552; }
     .square-selected { background-color: #f5f682 !important; }
@@ -309,12 +299,10 @@
         <div id="evalVerticalFill" class="eval-bar-vertical-fill" style="height: 52%;"></div>
         <span id="evalBottomLabel" class="eval-vertical-label" style="bottom:6px;color:#18181b">52</span>
       </div>
-      <div class="board-aspect-box">
-        <div id="chess-board" class="board-wrapper">
-          <div id="squaresGrid" class="squares-grid"></div>
-          <svg id="arrowOverlay" style="position:absolute;inset:0;width:100%;height:100%;z-index:20" viewBox="0 0 800 800"></svg>
-          <div id="badgeLayer" style="position:absolute;inset:0;width:100%;height:100%;z-index:30"></div>
-        </div>
+      <div id="chess-board" class="board-wrapper">
+        <div id="squaresGrid" class="squares-grid"></div>
+        <svg id="arrowOverlay" style="position:absolute;inset:0;width:100%;height:100%;z-index:20" viewBox="0 0 800 800"></svg>
+        <div id="badgeLayer" style="position:absolute;inset:0;width:100%;height:100%;z-index:30"></div>
       </div>
     </div>
 
@@ -413,4 +401,4 @@
 
     var PIECE_SVGS = {
       wP: '<svg viewBox="0 0 45 45" class="piece-svg"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/></svg>',
-      wN: '<svg viewBox="0 0 45 45" cl
+      wN: '<svg viewBox="0 0 45 45" class="piece-svg"><g fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" fill="#fff"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 1
