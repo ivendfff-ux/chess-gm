@@ -20,7 +20,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       padding: 10px 12px 18px;
     }
     .app-container {
@@ -44,12 +43,11 @@
     }
     .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-icon {
-      width: 32px; height: 32px;
-      border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.4);
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; color: #34d399;
+      flex-shrink: 0; color: #34d399; font-size: 18px; font-weight: 900;
     }
     .brand-title-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .brand-title { margin: 0; font-size: 13px; font-weight: 800; color: #fff; }
@@ -64,7 +62,7 @@
     .status-row { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
     .status-dot { width: 6px; height: 6px; border-radius: 9999px; background: #fbbf24; flex-shrink: 0; }
     .status-dot.ready { background: #34d399; }
-    .status-text { font-size: 10px; color: #a1a1aa; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-text { font-size: 10px; color: #a1a1aa; font-weight: 600; }
 
     .controls-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .style-btn {
@@ -101,15 +99,15 @@
       font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
       background: #27272a; color: #d4d4d8;
     }
-    .review-desc { margin: 2px 0 0; font-size: 11px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .review-desc { margin: 2px 0 0; font-size: 11px; color: #a1a1aa; }
     .review-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .eval-badge { font-size: 12px; font-weight: 800; color: #e4e4e7; font-variant-numeric: tabular-nums; }
+    .eval-badge { font-size: 12px; font-weight: 800; color: #e4e4e7; }
     .turn-badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 9999px; background: #f4f4f5; color: #18181b; }
     .turn-badge.black { background: #27272a; color: #f4f4f5; border: 1px solid #52525b; }
 
     .prob-card { padding: 6px 12px; }
     .prob-labels { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
-    .prob-score { color: #34d399; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .prob-score { color: #34d399; font-weight: 800; }
     .prob-track { width: 100%; height: 8px; background: #27272a; border-radius: 9999px; overflow: hidden; display: flex; }
     .prob-fill { height: 100%; background: #f4f4f5; transition: width 0.2s ease-out; }
 
@@ -130,39 +128,70 @@
     .board-wrapper {
       position: relative;
       flex: 1;
-      aspect-ratio: 1 / 1;
+      height: 360px;
       border-radius: 12px;
       overflow: hidden;
       background-color: #1c1a17;
       box-shadow: 0 14px 24px rgba(0,0,0,0.65);
-      touch-action: manipulation;
     }
     .squares-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(8, 1fr);
+      display: table;
+      table-layout: fixed;
       width: 100%;
       height: 100%;
-      position: relative;
-      z-index: 1;
+      border-collapse: collapse;
     }
-    .square { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .board-row {
+      display: table-row;
+      height: 12.5%;
+    }
+    .square {
+      display: table-cell;
+      width: 12.5%;
+      height: 12.5%;
+      vertical-align: middle;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+    }
     .square-light { background-color: #ebecd0; }
     .square-dark { background-color: #739552; }
     .square-selected { background-color: #f5f682 !important; }
-    .square-last-from { background-color: rgba(245, 246, 105, 0.58) !important; }
-    .square-last-to { background-color: rgba(245, 246, 105, 0.78) !important; }
-    .square-check { background: radial-gradient(circle, rgba(239,68,68,0.95) 0%, rgba(185,28,28,0.85) 65%, transparent 100%) !important; }
-    .piece-svg, .legal-dot, .capture-ring, .coord-rank, .coord-file, #arrowOverlay, #badgeLayer { pointer-events: none !important; }
-    .piece-svg { width: 84%; height: 84%; z-index: 2; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.28)); }
-    .legal-dot { width: 28%; height: 28%; border-radius: 9999px; background-color: rgba(20, 20, 20, 0.26); z-index: 3; }
-    .capture-ring { position: absolute; width: 84%; height: 84%; border-radius: 9999px; border: 4px solid rgba(20, 20, 20, 0.26); z-index: 3; }
-    .coord-rank { position: absolute; top: 2px; left: 3px; font-size: 9px; font-weight: 800; line-height: 1; z-index: 2; }
-    .coord-file { position: absolute; bottom: 2px; right: 3px; font-size: 9px; font-weight: 800; line-height: 1; z-index: 2; }
+    .square-last-from { background-color: #dce063 !important; }
+    .square-last-to { background-color: #e6ea5c !important; }
+    .square-check { background-color: #dc2626 !important; }
+
+    .piece-char {
+      display: inline-block;
+      font-size: 32px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .piece-white {
+      color: #ffffff;
+      text-shadow: 0 1px 0 #18181b, 0 -1px 0 #18181b, 1px 0 0 #18181b, -1px 0 0 #18181b, 0 2px 3px rgba(0,0,0,0.5);
+    }
+    .piece-black {
+      color: #18181b;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    .legal-dot {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 12px; height: 12px; border-radius: 9999px;
+      background-color: rgba(20, 20, 20, 0.3); pointer-events: none;
+    }
+    .capture-ring {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 82%; height: 82%; border-radius: 9999px;
+      border: 3px solid rgba(20, 20, 20, 0.32); pointer-events: none;
+    }
+    .coord-rank { position: absolute; top: 2px; left: 3px; font-size: 9px; font-weight: 800; line-height: 1; pointer-events: none; }
+    .coord-file { position: absolute; bottom: 2px; right: 3px; font-size: 9px; font-weight: 800; line-height: 1; pointer-events: none; }
     .move-class-badge {
-      position: absolute; top: -3px; right: -3px; width: 20px; height: 20px; border-radius: 9999px;
-      display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
-      color: #fff; border: 2px solid #12110f; box-shadow: 0 3px 6px rgba(0,0,0,0.55); z-index: 30;
+      position: absolute; top: 1px; right: 1px; width: 17px; height: 17px; border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 900;
+      color: #fff; border: 1.5px solid #12110f; z-index: 30; pointer-events: none;
     }
 
     .controls-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
@@ -175,12 +204,11 @@
 
     .history-strip {
       padding: 7px 10px; display: flex; align-items: center; gap: 6px;
-      overflow-x: auto; min-height: 36px; scrollbar-width: none;
+      overflow-x: auto; min-height: 36px;
     }
-    .history-strip::-webkit-scrollbar { display: none; }
     .hist-chip {
       padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
-      flex-shrink: 0; display: flex; align-items: center; gap: 4px;
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
       background: #12110f; border: 1px solid #2c2924; color: #d4d4d8; cursor: pointer;
     }
     .hist-chip.active { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #fff; }
@@ -198,22 +226,14 @@
       background: #12110f; border: 1px solid #2c2924; border-radius: 8px;
       padding: 6px 10px; font-size: 11px;
     }
-    .pv-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .pv-dot { width: 9px; height: 9px; border-radius: 9999px; flex-shrink: 0; }
+    .pv-row-left { display: flex; align-items: center; gap: 7px; }
+    .pv-dot { width: 9px; height: 9px; border-radius: 9999px; display: inline-block; }
     .pv-tag { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
 
     .footer-credit {
-      text-align: center;
-      padding: 6px 0 2px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #71717a;
-      letter-spacing: 0.03em;
+      text-align: center; padding: 6px 0 2px; font-size: 11px; font-weight: 700; color: #71717a;
     }
-    .footer-credit span {
-      color: #34d399;
-      font-weight: 900;
-    }
+    .footer-credit span { color: #34d399; font-weight: 900; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.82);
@@ -222,7 +242,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: #1c1a17; border: 1px solid #34302a; border-radius: 16px;
-      padding: 16px; width: 100%; max-width: 380px; box-shadow: 0 20px 35px rgba(0,0,0,0.75);
+      padding: 16px; width: 100%; max-width: 380px;
     }
     .modal-input {
       width: 100%; background: #12110f; border: 1px solid #2c2924; border-radius: 10px;
@@ -233,13 +253,10 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Header -->
     <header class="card header-bar">
       <div class="brand-wrap">
-        <div class="brand-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 22H5v-2h14v2M17.16 8.26A8.94 8.94 0 0 0 18 4.5c0-.28-.22-.5-.5-.5H15V2h-2v2h-2V2H9v2H6.5c-.28 0-.5.22-.5.5 0 1.33.3 2.61.84 3.76L5 11v3h14v-3l-1.84-2.74Z"/></svg>
-        </div>
-        <div style="min-width:0">
+        <div class="brand-icon">♞</div>
+        <div>
           <div class="brand-title-row">
             <h1 class="brand-title">ChessAI</h1>
             <span class="badge-sf">SF-MAX</span>
@@ -247,7 +264,7 @@
           </div>
           <div class="status-row">
             <span id="engineDot" class="status-dot"></span>
-            <span id="engineStatus" class="status-text">Siap • Engine Aktif</span>
+            <span id="engineStatus" class="status-text">Memuat Engine...</span>
           </div>
         </div>
       </div>
@@ -261,11 +278,10 @@
       </div>
     </header>
 
-    <!-- Banner Evaluasi -->
     <div id="moveReviewBanner" class="card review-banner">
       <div class="review-left">
         <div id="reviewIcon" class="review-icon">★</div>
-        <div style="min-width:0">
+        <div>
           <div class="review-title-row">
             <span id="reviewTitle" class="review-title">Posisi Awal Siap</span>
             <span id="reviewMoveSan" class="review-san hidden"></span>
@@ -279,7 +295,6 @@
       </div>
     </div>
 
-    <!-- Bar Win Probability -->
     <div class="card prob-card">
       <div class="prob-labels">
         <span id="whiteWinText" style="color:#f4f4f5">Putih 52%</span>
@@ -291,7 +306,6 @@
       </div>
     </div>
 
-    <!-- Papan Catur + Eval Bar Vertikal -->
     <div class="board-stage">
       <div class="eval-bar-vertical">
         <span id="evalTopLabel" class="eval-vertical-label" style="top:6px;color:#a1a1aa">48</span>
@@ -301,12 +315,11 @@
       </div>
       <div id="chess-board" class="board-wrapper">
         <div id="squaresGrid" class="squares-grid"></div>
-        <svg id="arrowOverlay" style="position:absolute;inset:0;width:100%;height:100%;z-index:20" viewBox="0 0 800 800"></svg>
-        <div id="badgeLayer" style="position:absolute;inset:0;width:100%;height:100%;z-index:30"></div>
+        <svg id="arrowOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:20;pointer-events:none" viewBox="0 0 800 800"></svg>
+        <div id="badgeLayer" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:30;pointer-events:none"></div>
       </div>
     </div>
 
-    <!-- Tombol Kontrol -->
     <div class="controls-grid">
       <button onclick="flipBoard()" class="ctrl-btn">⇅ Balik</button>
       <button onclick="stepHistory(-1)" id="btnUndo" class="ctrl-btn">◀</button>
@@ -316,12 +329,10 @@
       <button onclick="resetGame()" class="ctrl-btn" style="color:#fda4af">Reset</button>
     </div>
 
-    <!-- Riwayat Langkah -->
     <div id="moveHistoryStrip" class="card history-strip">
       <span style="font-size:11px;color:#71717a;font-style:italic">Ketuk bidak untuk mulai melangkah...</span>
     </div>
 
-    <!-- Statistik Kualitas -->
     <div class="stats-grid">
       <div class="card stat-card">
         <div class="stat-header">
@@ -339,7 +350,6 @@
       </div>
     </div>
 
-    <!-- 4 Jalur Terkunci -->
     <div class="card pv-card">
       <div class="pv-header">
         <span>4 JALUR TERKUNCI (BEST + 2 HUMAN + BLUNDER)</span>
@@ -348,13 +358,11 @@
       <div id="pvList" style="display:flex;flex-direction:column;gap:5px"></div>
     </div>
 
-    <!-- Watermark Credit -->
     <footer class="footer-credit">
       Made by <span>fakhrieu</span> • ChessAI Tactical Analyzer
     </footer>
   </div>
 
-  <!-- Modal Promosi -->
   <div id="promoModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:300px;text-align:center">
       <h3 style="margin:0 0 12px;font-size:14px;font-weight:800;color:#fff">Pilih Promosi Pion</h3>
@@ -362,12 +370,11 @@
     </div>
   </div>
 
-  <!-- Modal FEN -->
   <div id="fenModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <h3 style="margin:0;font-size:14px;font-weight:800;color:#fff">Salin / Impor Posisi FEN</h3>
-        <button onclick="closeFenModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800;cursor:pointer">✕</button>
+        <button onclick="closeFenModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">✕</button>
       </div>
       <input id="fenInput" type="text" placeholder="Tempel string FEN..." class="modal-input" />
       <p id="fenCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#34d399;font-weight:700">✓ FEN berhasil disalin!</p>
@@ -378,14 +385,13 @@
     </div>
   </div>
 
-  <!-- Modal PGN -->
   <div id="pgnModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <h3 style="margin:0;font-size:14px;font-weight:800;color:#fff">Salin / Muat Notasi PGN</h3>
-        <button onclick="closePgnModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800;cursor:pointer">✕</button>
+        <button onclick="closePgnModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">✕</button>
       </div>
-      <textarea id="pgnInput" rows="5" placeholder="Tempel notasi PGN (misal: 1. e4 e5 2. Nf3 Nc6)..." class="modal-input"></textarea>
+      <textarea id="pgnInput" rows="5" placeholder="Tempel notasi PGN..." class="modal-input"></textarea>
       <p id="pgnCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#38bdf8;font-weight:700">✓ PGN berhasil disalin!</p>
       <div style="display:flex;justify-content:flex-end;gap:8px">
         <button onclick="copyCurrentPgn()" class="ctrl-btn" style="padding:8px 12px">Salin PGN</button>
@@ -398,7 +404,24 @@
     var START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
     var FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
     var PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 950, k: 20000 };
+    var PIECE_CHARS = {
+      wP: '♙', wN: '♘', wB: '♗', wR: '♖', wQ: '♕', wK: '♔',
+      bP: '♟', bN: '♞', bB: '♝', bR: '♜', bQ: '♛', bK: '♚'
+    };
 
-    var PIECE_SVGS = {
-      wP: '<svg viewBox="0 0 45 45" class="piece-svg"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/></svg>',
-      wN: '<svg viewBox="0 0 45 45" class="piece-svg"><g fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" fill="#fff"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 1
+    var CLASS_META = {
+      brilliant:  { symbol: '!!', label: 'Brilian',      color: '#06b6d4', desc: 'Taktik luar biasa mengamankan keunggulan!' },
+      great:      { symbol: '!',  label: 'Bagus Sekali', color: '#3b82f6', desc: 'Satu-satunya langkah akurat di situasi kritis.' },
+      best:       { symbol: '★',  label: 'Terbaik',      color: '#22c55e', desc: 'Langkah terkuat pilihan utama engine.' },
+      good:       { symbol: '✓',  label: 'Bagus',        color: '#84cc16', desc: 'Langkah manusiawi solid & aman tanpa blunder.' },
+      inaccuracy: { symbol: '?!', label: 'Tidak Akurat', color: '#eab308', desc: 'Sedikit menurunkan peluang menang.' },
+      mistake:    { symbol: '?',  label: 'Kesalahan',    color: '#f97316', desc: 'Memberi peluang balik kepada lawan.' },
+      blunder:    { symbol: '??', label: 'Blunder',      color: '#ef4444', desc: 'Kesalahan fatal menjatuhkan posisi.' }
+    };
+
+    var GM_OPENING_BOOK = {
+      'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -': ['e2e4', 'd2d4', 'c2c4', 'g1f3'],
+      'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -': ['c7c5', 'e7e5', 'e7e6', 'c7c6'],
+      'rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -': ['g8f6', 'd7d5', 'e7e6', 'c7c5'],
+      'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['g1f3', 'f1c4', 'b1c3', 'f2f4'],
+      'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['b8c6', 'g8f6', 'd7d
