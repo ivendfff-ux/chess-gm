@@ -11,9 +11,7 @@
       margin: 0; padding: 0;
       background-color: #12110f;
       color: #f4f4f5;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overscroll-behavior: none;
-      touch-action: manipulation;
+      font-family: system-ui, -apple-system, sans-serif;
     }
     body {
       min-height: 100vh;
@@ -131,7 +129,7 @@
       height: 360px;
       border-radius: 12px;
       overflow: hidden;
-      background-color: #1c1a17;
+      background-color: #739552;
       box-shadow: 0 14px 24px rgba(0,0,0,0.65);
     }
     .squares-grid {
@@ -141,10 +139,7 @@
       height: 100%;
       border-collapse: collapse;
     }
-    .board-row {
-      display: table-row;
-      height: 12.5%;
-    }
+    .board-row { display: table-row; height: 12.5%; }
     .square {
       display: table-cell;
       width: 12.5%;
@@ -255,7 +250,7 @@
   <div class="app-container">
     <header class="card header-bar">
       <div class="brand-wrap">
-        <div class="brand-icon">♞</div>
+        <div class="brand-icon">&#9822;</div>
         <div>
           <div class="brand-title-row">
             <h1 class="brand-title">ChessAI</h1>
@@ -269,7 +264,7 @@
         </div>
       </div>
       <div class="controls-right">
-        <button id="styleToggleBtn" onclick="togglePlayStyle()" class="style-btn">🧠 Human-GM</button>
+        <button id="styleToggleBtn" onclick="togglePlayStyle()" class="style-btn">Human-GM</button>
         <div class="time-group">
           <button onclick="setThinkTime(1000)" id="time-1000" class="time-btn">1s</button>
           <button onclick="setThinkTime(2000)" id="time-2000" class="time-btn active">2s</button>
@@ -280,7 +275,7 @@
 
     <div id="moveReviewBanner" class="card review-banner">
       <div class="review-left">
-        <div id="reviewIcon" class="review-icon">★</div>
+        <div id="reviewIcon" class="review-icon">&#9733;</div>
         <div>
           <div class="review-title-row">
             <span id="reviewTitle" class="review-title">Posisi Awal Siap</span>
@@ -314,16 +309,81 @@
         <span id="evalBottomLabel" class="eval-vertical-label" style="bottom:6px;color:#18181b">52</span>
       </div>
       <div id="chess-board" class="board-wrapper">
-        <div id="squaresGrid" class="squares-grid"></div>
+        <div id="squaresGrid" class="squares-grid">
+          <div class="board-row">
+            <div class="square square-light"><span class="piece-char piece-black">&#9820;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9822;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9821;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9819;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9818;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9821;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9822;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9820;</span></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-dark"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-black">&#9823;</span></div>
+            <div class="square square-light"><span class="piece-char piece-black">&#9823;</span></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+            <div class="square square-light"></div><div class="square square-dark"></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+            <div class="square square-dark"></div><div class="square square-light"></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-light"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9817;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9817;</span></div>
+          </div>
+          <div class="board-row">
+            <div class="square square-dark"><span class="piece-char piece-white">&#9814;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9816;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9815;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9813;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9812;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9815;</span></div>
+            <div class="square square-dark"><span class="piece-char piece-white">&#9816;</span></div>
+            <div class="square square-light"><span class="piece-char piece-white">&#9814;</span></div>
+          </div>
+        </div>
         <svg id="arrowOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:20;pointer-events:none" viewBox="0 0 800 800"></svg>
         <div id="badgeLayer" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:30;pointer-events:none"></div>
       </div>
     </div>
 
     <div class="controls-grid">
-      <button onclick="flipBoard()" class="ctrl-btn">⇅ Balik</button>
-      <button onclick="stepHistory(-1)" id="btnUndo" class="ctrl-btn">◀</button>
-      <button onclick="stepHistory(1)" id="btnRedo" class="ctrl-btn">▶</button>
+      <button onclick="flipBoard()" class="ctrl-btn">Balik</button>
+      <button onclick="stepHistory(-1)" id="btnUndo" class="ctrl-btn">&lt;</button>
+      <button onclick="stepHistory(1)" id="btnRedo" class="ctrl-btn">&gt;</button>
       <button onclick="openFenModal()" class="ctrl-btn" style="color:#fcd34d">FEN</button>
       <button onclick="openPgnModal()" class="ctrl-btn" style="color:#7dd3fc">PGN</button>
       <button onclick="resetGame()" class="ctrl-btn" style="color:#fda4af">Reset</button>
@@ -336,14 +396,14 @@
     <div class="stats-grid">
       <div class="card stat-card">
         <div class="stat-header">
-          <span>⬜ PUTIH</span>
+          <span>PUTIH</span>
           <span id="whiteMaterialDiff" style="color:#34d399"></span>
         </div>
         <div id="whiteStatsRow" class="stat-tags"></div>
       </div>
       <div class="card stat-card">
         <div class="stat-header">
-          <span>⬛ HITAM</span>
+          <span>HITAM</span>
           <span id="blackMaterialDiff" style="color:#34d399"></span>
         </div>
         <div id="blackStatsRow" class="stat-tags"></div>
@@ -359,7 +419,7 @@
     </div>
 
     <footer class="footer-credit">
-      Made by <span>fakhrieu</span> • ChessAI Tactical Analyzer
+      Made by <span>fakhrieu</span> - ChessAI Tactical Analyzer
     </footer>
   </div>
 
@@ -374,10 +434,10 @@
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <h3 style="margin:0;font-size:14px;font-weight:800;color:#fff">Salin / Impor Posisi FEN</h3>
-        <button onclick="closeFenModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">✕</button>
+        <button onclick="closeFenModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">X</button>
       </div>
       <input id="fenInput" type="text" placeholder="Tempel string FEN..." class="modal-input" />
-      <p id="fenCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#34d399;font-weight:700">✓ FEN berhasil disalin!</p>
+      <p id="fenCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#34d399;font-weight:700">FEN berhasil disalin!</p>
       <div style="display:flex;justify-content:flex-end;gap:8px">
         <button onclick="copyCurrentFen()" class="ctrl-btn" style="padding:8px 12px">Salin FEN</button>
         <button onclick="applyCustomFen()" class="ctrl-btn" style="padding:8px 14px;background:#059669;border-color:#059669;color:#fff">Muat FEN</button>
@@ -389,10 +449,10 @@
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <h3 style="margin:0;font-size:14px;font-weight:800;color:#fff">Salin / Muat Notasi PGN</h3>
-        <button onclick="closePgnModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">✕</button>
+        <button onclick="closePgnModal()" style="background:none;border:none;color:#a1a1aa;font-size:14px;font-weight:800">X</button>
       </div>
       <textarea id="pgnInput" rows="5" placeholder="Tempel notasi PGN..." class="modal-input"></textarea>
-      <p id="pgnCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#38bdf8;font-weight:700">✓ PGN berhasil disalin!</p>
+      <p id="pgnCopyFeedback" class="hidden" style="margin:0 0 8px;font-size:11px;color:#38bdf8;font-weight:700">PGN berhasil disalin!</p>
       <div style="display:flex;justify-content:flex-end;gap:8px">
         <button onclick="copyCurrentPgn()" class="ctrl-btn" style="padding:8px 12px">Salin PGN</button>
         <button onclick="applyCustomPgn()" class="ctrl-btn" style="padding:8px 14px;background:#0284c7;border-color:#0284c7;color:#fff">Muat PGN</button>
@@ -404,16 +464,16 @@
     var START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
     var FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
     var PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 950, k: 20000 };
-    var PIECE_CHARS = {
-      wP: '♙', wN: '♘', wB: '♗', wR: '♖', wQ: '♕', wK: '♔',
-      bP: '♟', bN: '♞', bB: '♝', bR: '♜', bQ: '♛', bK: '♚'
+    var PIECE_HTML = {
+      wP: '&#9817;', wN: '&#9816;', wB: '&#9815;', wR: '&#9814;', wQ: '&#9813;', wK: '&#9812;',
+      bP: '&#9823;', bN: '&#9822;', bB: '&#9821;', bR: '&#9820;', bQ: '&#9819;', bK: '&#9818;'
     };
 
     var CLASS_META = {
       brilliant:  { symbol: '!!', label: 'Brilian',      color: '#06b6d4', desc: 'Taktik luar biasa mengamankan keunggulan!' },
       great:      { symbol: '!',  label: 'Bagus Sekali', color: '#3b82f6', desc: 'Satu-satunya langkah akurat di situasi kritis.' },
-      best:       { symbol: '★',  label: 'Terbaik',      color: '#22c55e', desc: 'Langkah terkuat pilihan utama engine.' },
-      good:       { symbol: '✓',  label: 'Bagus',        color: '#84cc16', desc: 'Langkah manusiawi solid & aman tanpa blunder.' },
+      best:       { symbol: '*',  label: 'Terbaik',      color: '#22c55e', desc: 'Langkah terkuat pilihan utama engine.' },
+      good:       { symbol: 'v',  label: 'Bagus',        color: '#84cc16', desc: 'Langkah manusiawi solid & aman tanpa blunder.' },
       inaccuracy: { symbol: '?!', label: 'Tidak Akurat', color: '#eab308', desc: 'Sedikit menurunkan peluang menang.' },
       mistake:    { symbol: '?',  label: 'Kesalahan',    color: '#f97316', desc: 'Memberi peluang balik kepada lawan.' },
       blunder:    { symbol: '??', label: 'Blunder',      color: '#ef4444', desc: 'Kesalahan fatal menjatuhkan posisi.' }
@@ -424,4 +484,1297 @@
       'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -': ['c7c5', 'e7e5', 'e7e6', 'c7c6'],
       'rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -': ['g8f6', 'd7d5', 'e7e6', 'c7c5'],
       'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['g1f3', 'f1c4', 'b1c3', 'f2f4'],
-      'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['b8c6', 'g8f6', 'd7d
+      'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -': ['b8c6', 'g8f6', 'd7d6'],
+      'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -': ['f1b5', 'f1c4', 'd2d4', 'b1c3'],
+      'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -': ['g1f3', 'b1c3', 'c2c3', 'd2d4'],
+      'rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -': ['c2c4', 'g1f3', 'c1f4', 'b1c3']
+    };
+
+    function sqToAlgebraic(r, c) { return FILES[c] + (8 - r); }
+    function algebraicToSq(sq) {
+      if (!sq || sq.length < 2) return null;
+      var c = FILES.indexOf(sq[0]);
+      var r = 8 - parseInt(sq[1], 10);
+      if (c < 0 || c > 7 || r < 0 || r > 7 || isNaN(r)) return null;
+      return { r: r, c: c };
+    }
+    function cloneBoard(b) {
+      var out = [];
+      for (var r = 0; r < 8; r++) {
+        var row = [];
+        for (var c = 0; c < 8; c++) {
+          var cell = b[r][c];
+          row.push(cell ? { color: cell.color, type: cell.type } : null);
+        }
+        out.push(row);
+      }
+      return out;
+    }
+
+    function FastChess(fen) {
+      this.load(fen || START_FEN);
+    }
+
+    FastChess.prototype.load = function(fen) {
+      var parts = String(fen).trim().split(' ');
+      if (parts.length < 2) return false;
+      var rows = parts[0].split('/');
+      if (rows.length !== 8) return false;
+      var b = [];
+      var validPieces = 'prnbqkPRNBQK';
+      for (var r = 0; r < 8; r++) {
+        var rowArr = [null, null, null, null, null, null, null, null];
+        var c = 0;
+        for (var i = 0; i < rows[r].length; i++) {
+          var ch = rows[r][i];
+          if (ch >= '1' && ch <= '8') c += (ch.charCodeAt(0) - 48);
+          else if (validPieces.indexOf(ch) !== -1) {
+            if (c > 7) return false;
+            rowArr[c] = { color: ch === ch.toUpperCase() ? 'w' : 'b', type: ch.toLowerCase() };
+            c++;
+          } else return false;
+        }
+        if (c !== 8) return false;
+        b.push(rowArr);
+      }
+      this.board = b;
+      this.turn = parts[1] === 'b' ? 'b' : 'w';
+      var cast = parts[2] || '-';
+      this.castling = {
+        wK: cast.indexOf('K') !== -1, wQ: cast.indexOf('Q') !== -1,
+        bK: cast.indexOf('k') !== -1, bQ: cast.indexOf('q') !== -1
+      };
+      this.ep = (parts[3] && parts[3] !== '-') ? algebraicToSq(parts[3]) : null;
+      this.halfmove = parseInt(parts[4] || '0', 10) || 0;
+      this.fullmove = parseInt(parts[5] || '1', 10) || 1;
+      return true;
+    };
+
+    FastChess.prototype.fen = function() {
+      var out = '';
+      for (var r = 0; r < 8; r++) {
+        var empty = 0;
+        for (var c = 0; c < 8; c++) {
+          var p = this.board[r][c];
+          if (!p) empty++;
+          else {
+            if (empty > 0) { out += empty; empty = 0; }
+            out += p.color === 'w' ? p.type.toUpperCase() : p.type;
+          }
+        }
+        if (empty > 0) out += empty;
+        if (r < 7) out += '/';
+      }
+      var cast = '';
+      if (this.castling.wK) cast += 'K';
+      if (this.castling.wQ) cast += 'Q';
+      if (this.castling.bK) cast += 'k';
+      if (this.castling.bQ) cast += 'q';
+      if (!cast) cast = '-';
+      var epStr = this.ep ? sqToAlgebraic(this.ep.r, this.ep.c) : '-';
+      return out + ' ' + this.turn + ' ' + cast + ' ' + epStr + ' ' + this.halfmove + ' ' + this.fullmove;
+    };
+
+    FastChess.prototype.shortFen = function() { return this.fen().split(' ').slice(0, 4).join(' '); };
+
+    FastChess.prototype.findKing = function(color, b) {
+      b = b || this.board;
+      for (var r = 0; r < 8; r++) {
+        for (var c = 0; c < 8; c++) {
+          var p = b[r][c];
+          if (p && p.color === color && p.type === 'k') return { r: r, c: c };
+        }
+      }
+      return null;
+    };
+
+    FastChess.prototype.isSquareAttacked = function(tr, tc, byColor, b) {
+      b = b || this.board;
+      var pawnDir = byColor === 'w' ? 1 : -1;
+      var pr = tr + pawnDir;
+      if (pr >= 0 && pr < 8) {
+        var dcs = [-1, 1];
+        for (var i = 0; i < dcs.length; i++) {
+          var pc = tc + dcs[i];
+          if (pc >= 0 && pc < 8) {
+            var p = b[pr][pc];
+            if (p && p.color === byColor && p.type === 'p') return true;
+          }
+        }
+      }
+      var kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (var k = 0; k < kn.length; k++) {
+        var r = tr + kn[k][0], c = tc + kn[k][1];
+        if (r >= 0 && r < 8 && c >= 0 && c < 8) {
+          var pk = b[r][c];
+          if (pk && pk.color === byColor && pk.type === 'n') return true;
+        }
+      }
+      for (var dr = -1; dr <= 1; dr++) {
+        for (var dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          var kr = tr + dr, kc = tc + dc;
+          if (kr >= 0 && kr < 8 && kc >= 0 && kc < 8) {
+            var pking = b[kr][kc];
+            if (pking && pking.color === byColor && pking.type === 'k') return true;
+          }
+        }
+      }
+      var ortho = [[-1,0],[1,0],[0,-1],[0,1]];
+      for (var o = 0; o < ortho.length; o++) {
+        var or = tr + ortho[o][0], oc = tc + ortho[o][1];
+        while (or >= 0 && or < 8 && oc >= 0 && oc < 8) {
+          var po = b[or][oc];
+          if (po) { if (po.color === byColor && (po.type === 'r' || po.type === 'q')) return true; break; }
+          or += ortho[o][0]; oc += ortho[o][1];
+        }
+      }
+      var diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (var d = 0; d < diag.length; d++) {
+        var dgr = tr + diag[d][0], dgc = tc + diag[d][1];
+        while (dgr >= 0 && dgr < 8 && dgc >= 0 && dgc < 8) {
+          var pd = b[dgr][dgc];
+          if (pd) { if (pd.color === byColor && (pd.type === 'b' || pd.type === 'q')) return true; break; }
+          dgr += diag[d][0]; dgc += diag[d][1];
+        }
+      }
+      return false;
+    };
+
+    FastChess.prototype.inCheck = function(color, b) {
+      color = color || this.turn;
+      b = b || this.board;
+      var k = this.findKing(color, b);
+      if (!k) return false;
+      return this.isSquareAttacked(k.r, k.c, color === 'w' ? 'b' : 'w', b);
+    };
+
+    FastChess.prototype.pseudoMoves = function(color) {
+      color = color || this.turn;
+      var moves = [];
+      var b = this.board;
+      var opp = color === 'w' ? 'b' : 'w';
+      var promos = ['q','r','b','n'];
+      for (var r = 0; r < 8; r++) {
+        for (var c = 0; c < 8; c++) {
+          var p = b[r][c];
+          if (!p || p.color !== color) continue;
+          if (p.type === 'p') {
+            var dir = color === 'w' ? -1 : 1;
+            var startRow = color === 'w' ? 6 : 1;
+            var promoRow = color === 'w' ? 0 : 7;
+            var r1 = r + dir;
+            if (r1 >= 0 && r1 < 8 && !b[r1][c]) {
+              if (r1 === promoRow) {
+                for (var pi = 0; pi < 4; pi++) moves.push({ from:{r:r,c:c}, to:{r:r1,c:c}, piece:'p', promotion:promos[pi] });
+              } else {
+                moves.push({ from:{r:r,c:c}, to:{r:r1,c:c}, piece:'p' });
+                var r2 = r + dir * 2;
+                if (r === startRow && !b[r2][c]) moves.push({ from:{r:r,c:c}, to:{r:r2,c:c}, piece:'p', doublePawn:true });
+              }
+            }
+            var dcs = [-1, 1];
+            for (var di = 0; di < 2; di++) {
+              var c1 = c + dcs[di];
+              if (r1 >= 0 && r1 < 8 && c1 >= 0 && c1 < 8) {
+                var target = b[r1][c1];
+                if (target && target.color === opp) {
+                  if (r1 === promoRow) {
+                    for (var pj = 0; pj < 4; pj++) moves.push({ from:{r:r,c:c}, to:{r:r1,c:c1}, piece:'p', captured:target.type, promotion:promos[pj] });
+                  } else {
+                    moves.push({ from:{r:r,c:c}, to:{r:r1,c:c1}, piece:'p', captured:target.type });
+                  }
+                } else if (this.ep && this.ep.r === r1 && this.ep.c === c1) {
+                  moves.push({ from:{r:r,c:c}, to:{r:r1,c:c1}, piece:'p', captured:'p', ep:true });
+                }
+              }
+            }
+          } else if (p.type === 'n') {
+            var kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+            for (var ki = 0; ki < kn.length; ki++) {
+              var nr = r + kn[ki][0], nc = c + kn[ki][1];
+              if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                var t = b[nr][nc];
+                if (!t || t.color === opp) moves.push({ from:{r:r,c:c}, to:{r:nr,c:nc}, piece:'n', captured:t ? t.type : null });
+              }
+            }
+          } else if (p.type === 'k') {
+            for (var dr = -1; dr <= 1; dr++) {
+              for (var dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                var kr = r + dr, kc = c + dc;
+                if (kr >= 0 && kr < 8 && kc >= 0 && kc < 8) {
+                  var tk = b[kr][kc];
+                  if (!tk || tk.color === opp) moves.push({ from:{r:r,c:c}, to:{r:kr,c:kc}, piece:'k', captured:tk ? tk.type : null });
+                }
+              }
+            }
+            var homeRow = color === 'w' ? 7 : 0;
+            if (r === homeRow && c === 4 && !this.inCheck(color, b)) {
+              if ((color === 'w' ? this.castling.wK : this.castling.bK) && !b[homeRow][5] && !b[homeRow][6]) {
+                if (!this.isSquareAttacked(homeRow, 5, opp, b) && !this.isSquareAttacked(homeRow, 6, opp, b)) {
+                  moves.push({ from:{r:r,c:c}, to:{r:homeRow,c:6}, piece:'k', castle:'K' });
+                }
+              }
+              if ((color === 'w' ? this.castling.wQ : this.castling.bQ) && !b[homeRow][3] && !b[homeRow][2] && !b[homeRow][1]) {
+                if (!this.isSquareAttacked(homeRow, 3, opp, b) && !this.isSquareAttacked(homeRow, 2, opp, b)) {
+                  moves.push({ from:{r:r,c:c}, to:{r:homeRow,c:2}, piece:'k', castle:'Q' });
+                }
+              }
+            }
+          } else {
+            var dirs = p.type === 'r' ? [[-1,0],[1,0],[0,-1],[0,1]]
+              : p.type === 'b' ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+              : [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+            for (var d = 0; d < dirs.length; d++) {
+              var sr = r + dirs[d][0], sc = c + dirs[d][1];
+              while (sr >= 0 && sr < 8 && sc >= 0 && sc < 8) {
+                var ts = b[sr][sc];
+                if (!ts) moves.push({ from:{r:r,c:c}, to:{r:sr,c:sc}, piece:p.type });
+                else {
+                  if (ts.color === opp) moves.push({ from:{r:r,c:c}, to:{r:sr,c:sc}, piece:p.type, captured:ts.type });
+                  break;
+                }
+                sr += dirs[d][0]; sc += dirs[d][1];
+              }
+            }
+          }
+        }
+      }
+      return moves;
+    };
+
+    FastChess.prototype.legalMoves = function(filterSquare) {
+      var pseudo = this.pseudoMoves(this.turn);
+      var legal = [];
+      for (var i = 0; i < pseudo.length; i++) {
+        var m = pseudo[i];
+        if (filterSquare && (m.from.r !== filterSquare.r || m.from.c !== filterSquare.c)) continue;
+        var next = this.clone();
+        next.applyMoveRaw(m);
+        if (!next.inCheck(this.turn)) {
+          m.fromAlg = sqToAlgebraic(m.from.r, m.from.c);
+          m.toAlg = sqToAlgebraic(m.to.r, m.to.c);
+          m.uci = m.fromAlg + m.toAlg + (m.promotion || '');
+          m.givesCheck = next.inCheck(next.turn);
+          legal.push(m);
+        }
+      }
+      return legal;
+    };
+
+    FastChess.prototype.clone = function() {
+      var c = new FastChess();
+      c.board = cloneBoard(this.board);
+      c.turn = this.turn;
+      c.castling = { wK: this.castling.wK, wQ: this.castling.wQ, bK: this.castling.bK, bQ: this.castling.bQ };
+      c.ep = this.ep ? { r: this.ep.r, c: this.ep.c } : null;
+      c.halfmove = this.halfmove;
+      c.fullmove = this.fullmove;
+      return c;
+    };
+
+    FastChess.prototype.applyMoveRaw = function(m) {
+      var p = this.board[m.from.r][m.from.c];
+      this.board[m.from.r][m.from.c] = null;
+      if (m.ep) this.board[m.from.r][m.to.c] = null;
+      if (m.castle) {
+        var row = m.from.r;
+        if (m.castle === 'K') { this.board[row][5] = this.board[row][7]; this.board[row][7] = null; }
+        else { this.board[row][3] = this.board[row][0]; this.board[row][0] = null; }
+      }
+      this.board[m.to.r][m.to.c] = { color: p.color, type: m.promotion || p.type };
+      if (p.type === 'k') {
+        if (p.color === 'w') { this.castling.wK = false; this.castling.wQ = false; }
+        else { this.castling.bK = false; this.castling.bQ = false; }
+      }
+      if (m.from.r === 7 && m.from.c === 0) this.castling.wQ = false;
+      if (m.from.r === 7 && m.from.c === 7) this.castling.wK = false;
+      if (m.from.r === 0 && m.from.c === 0) this.castling.bQ = false;
+      if (m.from.r === 0 && m.from.c === 7) this.castling.bK = false;
+      if (m.to.r === 7 && m.to.c === 0) this.castling.wQ = false;
+      if (m.to.r === 7 && m.to.c === 7) this.castling.wK = false;
+      if (m.to.r === 0 && m.to.c === 0) this.castling.bQ = false;
+      if (m.to.r === 0 && m.to.c === 7) this.castling.bK = false;
+      this.ep = m.doublePawn ? { r: (m.from.r + m.to.r) / 2, c: m.from.c } : null;
+      this.halfmove = (p.type === 'p' || m.captured) ? 0 : this.halfmove + 1;
+      if (this.turn === 'b') this.fullmove++;
+      this.turn = this.turn === 'w' ? 'b' : 'w';
+    };
+
+    FastChess.prototype.move = function(spec) {
+      var legal = this.legalMoves();
+      var found = null;
+      for (var i = 0; i < legal.length; i++) {
+        var m = legal[i];
+        if (m.from.r === spec.from.r && m.from.c === spec.from.c &&
+            m.to.r === spec.to.r && m.to.c === spec.to.c &&
+            (!spec.promotion || m.promotion === spec.promotion)) {
+          found = m; break;
+        }
+      }
+      if (!found) return null;
+      var san = this.buildSan(found, legal);
+      this.applyMoveRaw(found);
+      var oppCheck = this.inCheck(this.turn);
+      var oppMoves = this.legalMoves();
+      found.san = san + (oppCheck ? (oppMoves.length === 0 ? '#' : '+') : '');
+      return found;
+    };
+
+    FastChess.prototype.moveSan = function(sanStr) {
+      var clean = sanStr.split('+').join('').split('#').join('').split('!').join('').split('?').join('').trim();
+      var legal = this.legalMoves();
+      for (var i = 0; i < legal.length; i++) {
+        var m = legal[i];
+        var built = this.buildSan(m, legal);
+        if (built === clean) return this.move({ from: m.from, to: m.to, promotion: m.promotion });
+      }
+      return null;
+    };
+
+    FastChess.prototype.buildSan = function(m, allLegal) {
+      if (m.castle === 'K') return 'O-O';
+      if (m.castle === 'Q') return 'O-O-O';
+      var san = '';
+      if (m.piece !== 'p') {
+        san += m.piece.toUpperCase();
+        var sameType = allLegal.filter(function(o) { return o !== m && o.piece === m.piece && o.to.r === m.to.r && o.to.c === m.to.c; });
+        if (sameType.length > 0) {
+          var sameFile = sameType.some(function(o) { return o.from.c === m.from.c; });
+          var sameRank = sameType.some(function(o) { return o.from.r === m.from.r; });
+          if (!sameFile) san += FILES[m.from.c];
+          else if (!sameRank) san += (8 - m.from.r);
+          else san += sqToAlgebraic(m.from.r, m.from.c);
+        }
+      } else if (m.captured) {
+        san += FILES[m.from.c];
+      }
+      if (m.captured) san += 'x';
+      san += sqToAlgebraic(m.to.r, m.to.c);
+      if (m.promotion) san += '=' + m.promotion.toUpperCase();
+      return san;
+    };
+
+    var sfWorker = null;
+    var sfReady = false;
+    var sfSearchEpoch = 0;
+    var sfActiveSearch = null;
+
+    function initStockfishSafe() {
+      var statusEl = document.getElementById('engineStatus');
+      var dotEl = document.getElementById('engineDot');
+      dotEl.className = 'status-dot ready';
+      statusEl.textContent = 'Tactical Engine Aktif';
+
+      try {
+        if (!window.fetch || !window.Worker || !window.Blob) return;
+        fetch('https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js')
+          .then(function(res) { return res.ok ? res.text() : null; })
+          .then(function(code) {
+            if (!code) return;
+            var blob = new Blob([code], { type: 'application/javascript' });
+            var worker = new Worker(URL.createObjectURL(blob));
+            worker.onmessage = function(e) {
+              var msg = String(e.data || '');
+              if (msg.indexOf('uciok') !== -1 && !sfReady) {
+                sfWorker = worker;
+                sfWorker.onmessage = handleStockfishMessage;
+                sfWorker.postMessage('setoption name MultiPV value 4');
+                sfWorker.postMessage('setoption name Skill Level value 20');
+                sfWorker.postMessage('setoption name Contempt value 10');
+                sfWorker.postMessage('isready');
+                sfReady = true;
+                statusEl.textContent = 'Stockfish Max 3600+ Aktif';
+                historyStack[historyIndex].lockedResult = null;
+                triggerLockedAnalysis();
+              }
+            };
+            worker.postMessage('uci');
+          })
+          .catch(function() {});
+      } catch (err) {}
+    }
+
+    function handleStockfishMessage(e) {
+      var line = String(e.data || '');
+      if (!sfActiveSearch) return;
+      if (line.indexOf('info') === 0 && line.indexOf(' pv ') !== -1 && line.indexOf(' score ') !== -1) {
+        if (!sfActiveSearch.started) return;
+        var tokens = line.split(' ');
+        var pvIdx = 1, depth = 14, cp = 0, mate = null, pvMoves = [];
+        for (var i = 0; i < tokens.length; i++) {
+          if (tokens[i] === 'multipv' && tokens[i+1]) pvIdx = parseInt(tokens[i+1], 10) || 1;
+          else if (tokens[i] === 'depth' && tokens[i+1]) depth = parseInt(tokens[i+1], 10) || 14;
+          else if (tokens[i] === 'score' && tokens[i+1] === 'cp' && tokens[i+2]) cp = parseInt(tokens[i+2], 10) || 0;
+          else if (tokens[i] === 'score' && tokens[i+1] === 'mate' && tokens[i+2]) {
+            mate = parseInt(tokens[i+2], 10) || 1;
+            cp = mate > 0 ? (20000 - mate * 100) : (-20000 - mate * 100);
+          } else if (tokens[i] === 'pv') {
+            pvMoves = tokens.slice(i + 1, i + 7);
+            break;
+          }
+        }
+        if (pvMoves.length > 0) {
+          sfActiveSearch.lines[pvIdx] = { uci: pvMoves[0], cp: cp, mate: mate, depth: depth, pvUci: pvMoves };
+        }
+      } else if (line.indexOf('readyok') === 0) {
+        if (!sfActiveSearch.started) {
+          sfActiveSearch.started = true;
+          sfWorker.postMessage('position fen ' + sfActiveSearch.fen);
+          sfWorker.postMessage('go movetime ' + sfActiveSearch.movetimeMs);
+        }
+      } else if (line.indexOf('bestmove') === 0) {
+        if (sfActiveSearch.started) {
+          var finished = sfActiveSearch;
+          sfActiveSearch = null;
+          clearTimeout(finished.watchdog);
+          var vals = [];
+          for (var k in finished.lines) if (finished.lines.hasOwnProperty(k)) vals.push(finished.lines[k]);
+          finished.resolve(vals);
+        }
+      }
+    }
+
+    function queryStockfish(fen, movetimeMs) {
+      return new Promise(function(resolve) {
+        if (!sfReady || !sfWorker) { resolve(null); return; }
+        if (sfActiveSearch) {
+          clearTimeout(sfActiveSearch.watchdog);
+          var prevResolve = sfActiveSearch.resolve;
+          sfActiveSearch = null;
+          prevResolve(null);
+        }
+        var epoch = ++sfSearchEpoch;
+        var watchdog = setTimeout(function() {
+          if (sfActiveSearch && sfActiveSearch.epoch === epoch) {
+            var timedOut = sfActiveSearch;
+            sfActiveSearch = null;
+            sfWorker.postMessage('stop');
+            var vals = [];
+            for (var k in timedOut.lines) if (timedOut.lines.hasOwnProperty(k)) vals.push(timedOut.lines[k]);
+            resolve(vals);
+          }
+        }, movetimeMs + 300);
+
+        sfActiveSearch = {
+          epoch: epoch, fen: fen, movetimeMs: movetimeMs,
+          started: false, lines: {}, watchdog: watchdog, resolve: resolve
+        };
+        sfWorker.postMessage('stop');
+        sfWorker.postMessage('isready');
+      });
+    }
+
+    var PST = {
+      p: [[0,0,0,0,0,0,0,0],[55,55,55,55,55,55,55,55],[12,12,24,35,35,24,12,12],[6,6,12,28,28,12,6,6],[0,0,0,25,25,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-22,-22,10,10,5],[0,0,0,0,0,0,0,0]],
+      n: [[-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,12,18,18,12,0,-30],[-30,6,18,24,24,18,6,-30],[-30,0,18,24,24,18,0,-30],[-30,6,12,18,18,12,6,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]],
+      b: [[-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,6,12,12,6,0,-10],[-10,6,6,12,12,6,6,-10],[-10,0,12,12,12,12,0,-10],[-10,12,12,12,12,12,12,-10],[-10,6,0,0,0,0,6,-10],[-20,-10,-10,-10,-10,-10,-10,-20]],
+      r: [[0,0,0,0,0,0,0,0],[8,14,14,14,14,14,14,8],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[0,0,0,8,8,0,0,0]],
+      q: [[-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],[-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],[-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]],
+      k: [[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],[20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]]
+    };
+
+    function evaluateStatic(pos) {
+      var score = 0;
+      for (var r = 0; r < 8; r++) {
+        for (var c = 0; c < 8; c++) {
+          var p = pos.board[r][c];
+          if (!p) continue;
+          var pstRow = p.color === 'w' ? r : 7 - r;
+          var val = PIECE_VALUES[p.type] + PST[p.type][pstRow][c];
+          score += p.color === 'w' ? val : -val;
+        }
+      }
+      return pos.turn === 'w' ? score : -score;
+    }
+
+    function quiescence(pos, alpha, beta, qDepth) {
+      qDepth = qDepth || 0;
+      var standPat = evaluateStatic(pos);
+      if (standPat >= beta) return beta;
+      if (standPat > alpha) alpha = standPat;
+      if (qDepth >= 3) return alpha;
+      var moves = pos.legalMoves().filter(function(m) { return m.captured || m.promotion || (qDepth < 2 && m.givesCheck); });
+      moves.sort(function(a, b) { return ((PIECE_VALUES[b.captured] || 0) + (b.givesCheck ? 180 : 0)) - ((PIECE_VALUES[a.captured] || 0) + (a.givesCheck ? 180 : 0)); });
+      for (var i = 0; i < moves.length; i++) {
+        var next = pos.clone();
+        next.applyMoveRaw(moves[i]);
+        var score = -quiescence(next, -beta, -alpha, qDepth + 1);
+        if (score >= beta) return beta;
+        if (score > alpha) alpha = score;
+      }
+      return alpha;
+    }
+
+    function alphaBeta(pos, depth, alpha, beta, deadline) {
+      if (Date.now() > deadline) return evaluateStatic(pos);
+      var moves = pos.legalMoves();
+      if (moves.length === 0) return pos.inCheck() ? (-15000 - depth * 20) : 0;
+      if (depth <= 0) return quiescence(pos, alpha, beta, 0);
+      moves.sort(function(a, b) { return ((b.captured ? 1000 + PIECE_VALUES[b.captured] : 0) + (b.promotion ? 800 : 0) + (b.givesCheck ? 450 : 0)) - ((a.captured ? 1000 + PIECE_VALUES[a.captured] : 0) + (a.promotion ? 800 : 0) + (a.givesCheck ? 450 : 0)); });
+      var best = -Infinity;
+      for (var i = 0; i < moves.length; i++) {
+        var next = pos.clone();
+        next.applyMoveRaw(moves[i]);
+        var val = -alphaBeta(next, depth - 1, -beta, -alpha, deadline);
+        if (val > best) best = val;
+        if (val > alpha) alpha = val;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+
+    function fallbackSearch(pos, movetimeMs) {
+      var legal = pos.legalMoves();
+      if (legal.length === 0) return [];
+      var deadline = Date.now() + Math.min(movetimeMs, 650);
+      var scores = {};
+      var maxDepth = 1;
+      for (var d = 1; d <= 3; d++) {
+        if (Date.now() > deadline) break;
+        maxDepth = d;
+        for (var i = 0; i < legal.length; i++) {
+          if (Date.now() > deadline && d > 1) break;
+          var m = legal[i];
+          var next = pos.clone();
+          next.applyMoveRaw(m);
+          scores[m.uci] = -alphaBeta(next, d - 1, -100000, 100000, deadline);
+        }
+      }
+      return legal.map(function(m) {
+        return { uci: m.uci, moveObj: m, cp: scores[m.uci] !== undefined ? scores[m.uci] : 0, mate: null, depth: maxDepth, pvUci: [m.uci] };
+      });
+    }
+
+    function selectInstantHumanBlunder(pos, topUcis, bestWhiteWin) {
+      var legal = pos.legalMoves().filter(function(m) { return topUcis.indexOf(m.uci) === -1; });
+      if (legal.length === 0) return null;
+      var opp = pos.turn === 'w' ? 'b' : 'w';
+      var baseStatic = evaluateStatic(pos);
+      var bestBlunder = null;
+      var bestPlausibility = -Infinity;
+
+      for (var i = 0; i < legal.length; i++) {
+        var m = legal[i];
+        var next = pos.clone();
+        next.applyMoveRaw(m);
+        var afterStatic = -evaluateStatic(next);
+        var destAttacked = next.isSquareAttacked(m.to.r, m.to.c, opp);
+        if (destAttacked && (m.piece === 'q' || m.piece === 'r') && !m.captured) continue;
+
+        var penaltyCp = (baseStatic - afterStatic);
+        if (destAttacked && !m.captured) penaltyCp += PIECE_VALUES[m.piece] * 0.45;
+        if (m.piece === 'p') penaltyCp += 45;
+
+        var estSideCp = (pos.turn === 'w' ? 1 : -1) * (pos.turn === 'w' ? baseStatic : -baseStatic) - Math.max(80, Math.min(260, penaltyCp));
+        var estWhiteCp = pos.turn === 'w' ? estSideCp : -estSideCp;
+        var wWin = cpToWinPercentage(estWhiteCp);
+        var drop = pos.turn === 'w' ? (bestWhiteWin - wWin) : (wWin - bestWhiteWin);
+
+        var plaus = 100 - Math.abs(drop - 15) * 3;
+        if (m.captured) plaus += 25;
+        if (m.piece === 'p') plaus += 18;
+        if (destAttacked && (m.piece === 'n' || m.piece === 'b')) plaus += 10;
+
+        if (plaus > bestPlausibility) {
+          bestPlausibility = plaus;
+          bestBlunder = { uci: m.uci, moveObj: m, drop: Math.max(8, Math.min(24, Math.round(drop))), wWin: wWin };
+        }
+      }
+      return bestBlunder;
+    }
+
+    function scoreHumanNaturalness(pos, moveObj, recentMoves, seenFens) {
+      var bonus = 0;
+      var color = pos.turn;
+      var homeRow = color === 'w' ? 7 : 0;
+      var probe = pos.clone();
+      probe.applyMoveRaw(moveObj);
+      if (seenFens[probe.shortFen()]) bonus -= 250;
+      var book = GM_OPENING_BOOK[pos.shortFen()];
+      if (book && book.indexOf(moveObj.uci) !== -1) bonus += 35;
+      if (moveObj.castle) bonus += 40;
+      if ((moveObj.piece === 'n' || moveObj.piece === 'b') && moveObj.from.r === homeRow) bonus += 24;
+      if (moveObj.piece === 'r') {
+        if (moveObj.from.r === homeRow && (moveObj.from.c === 0 || moveObj.from.c === 7)) bonus += 22;
+        if (moveObj.to.c >= 2 && moveObj.to.c <= 5) bonus += 14;
+      }
+      if (moveObj.piece === 'q' && !moveObj.captured) {
+        var inactiveRooks = 0;
+        if (pos.board[homeRow][0] && pos.board[homeRow][0].type === 'r') inactiveRooks++;
+        if (pos.board[homeRow][7] && pos.board[homeRow][7].type === 'r') inactiveRooks++;
+        if (inactiveRooks > 0) bonus -= 18;
+        var tail = recentMoves.slice(-2);
+        if (tail.some(function(rm) { return rm && rm.piece === 'q' && rm.color === color; })) bonus -= 26;
+      }
+      return bonus;
+    }
+
+    function getCounterAttackBias(pos, moveObj, sideCp) {
+      if (sideCp >= -50) return 0;
+      var bias = 0;
+      var opp = pos.turn === 'w' ? 'b' : 'w';
+      var next = pos.clone();
+      next.applyMoveRaw(moveObj);
+      if (moveObj.captured && moveObj.piece !== 'p') {
+        var myVal = PIECE_VALUES[moveObj.piece] || 0;
+        var capVal = PIECE_VALUES[moveObj.captured] || 0;
+        var isDefended = next.isSquareAttacked(moveObj.to.r, moveObj.to.c, opp);
+        if (isDefended && capVal <= myVal) bias -= 24;
+      }
+      if (moveObj.givesCheck) bias += 18;
+      if (moveObj.piece === 'q' && !moveObj.captured) bias += 10;
+      return bias;
+    }
+
+    var game = new FastChess();
+    var flipped = false;
+    var selectedSq = null;
+    var legalTargets = [];
+    var thinkTimeMs = 2000;
+    var humanGmMode = true;
+    var analysisTicket = 0;
+    var historyStack = [{ fen: START_FEN, move: null, classification: null, evalWhiteCp: 20, whiteWin: 52, lockedResult: null }];
+    var historyIndex = 0;
+
+    function cpToWinPercentage(cp) {
+      var clamped = Math.max(-1200, Math.min(1200, cp));
+      return Math.round(50 + 50 * (2 / (1 + Math.exp(-0.00368208 * clamped)) - 1));
+    }
+
+    function formatEvalScore(cp, mate) {
+      if (mate !== null && mate !== undefined) return (mate > 0 ? '+M' : '-M') + Math.abs(mate);
+      var val = (cp / 100).toFixed(2);
+      return cp >= 0 ? ('+' + val) : val;
+    }
+
+    function safeCopyText(text, inputEl, feedbackEl) {
+      if (inputEl) {
+        inputEl.value = text;
+        inputEl.focus();
+        inputEl.select();
+        inputEl.setSelectionRange(0, text.length);
+      }
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      if (feedbackEl) {
+        feedbackEl.classList.remove('hidden');
+        setTimeout(function() { feedbackEl.classList.add('hidden'); }, 2200);
+      }
+    }
+
+    function togglePlayStyle() {
+      humanGmMode = !humanGmMode;
+      var btn = document.getElementById('styleToggleBtn');
+      btn.textContent = humanGmMode ? 'Human-GM' : 'Pure SF';
+      btn.className = humanGmMode ? 'style-btn' : 'style-btn pure';
+      historyStack[historyIndex].lockedResult = null;
+      triggerLockedAnalysis();
+    }
+
+    function setThinkTime(ms) {
+      thinkTimeMs = ms;
+      var btns = document.querySelectorAll('.time-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].className = 'time-btn';
+      document.getElementById('time-' + ms).className = 'time-btn active';
+    }
+
+    function flipBoard() { flipped = !flipped; renderAll(); }
+
+    function resetGame() {
+      game = new FastChess();
+      selectedSq = null;
+      legalTargets = [];
+      historyStack = [{ fen: START_FEN, move: null, classification: null, evalWhiteCp: 20, whiteWin: 52, lockedResult: null }];
+      historyIndex = 0;
+      renderAll();
+      triggerLockedAnalysis();
+    }
+
+    function stepHistory(delta) {
+      var nextIdx = historyIndex + delta;
+      if (nextIdx < 0 || nextIdx >= historyStack.length) return;
+      historyIndex = nextIdx;
+      game.load(historyStack[historyIndex].fen);
+      selectedSq = null;
+      legalTargets = [];
+      renderAll();
+      if (!historyStack[historyIndex].lockedResult) triggerLockedAnalysis();
+    }
+
+    function openFenModal() {
+      document.getElementById('fenInput').value = game.fen();
+      document.getElementById('fenCopyFeedback').classList.add('hidden');
+      document.getElementById('fenModal').classList.add('open');
+    }
+    function closeFenModal() { document.getElementById('fenModal').classList.remove('open'); }
+    function copyCurrentFen() { safeCopyText(game.fen(), document.getElementById('fenInput'), document.getElementById('fenCopyFeedback')); }
+    function applyCustomFen() {
+      var val = document.getElementById('fenInput').value.trim();
+      var test = new FastChess();
+      if (!test.load(val)) { alert('Format FEN tidak valid.'); return; }
+      game = test;
+      selectedSq = null;
+      legalTargets = [];
+      historyStack = [{ fen: game.fen(), move: null, classification: null, evalWhiteCp: 0, whiteWin: 50, lockedResult: null }];
+      historyIndex = 0;
+      closeFenModal();
+      renderAll();
+      triggerLockedAnalysis();
+    }
+
+    function buildCurrentPgn() {
+      var lines = [
+        '[Event "ChessAI Analysis"]',
+        '[Site "ChessAI by fakhrieu"]',
+        '[Date "' + new Date().toISOString().slice(0, 10).split('-').join('.') + '"]',
+        '[White "Putih"]',
+        '[Black "Hitam"]',
+        ''
+      ];
+      var movetext = '';
+      for (var i = 1; i <= historyIndex; i++) {
+        var m = historyStack[i].move;
+        if (!m) continue;
+        if (i % 2 === 1) movetext += Math.ceil(i / 2) + '. ';
+        movetext += m.san + ' ';
+      }
+      lines.push(movetext.trim() || '*');
+      return lines.join('\n');
+    }
+
+    function openPgnModal() {
+      document.getElementById('pgnInput').value = buildCurrentPgn();
+      document.getElementById('pgnCopyFeedback').classList.add('hidden');
+      document.getElementById('pgnModal').classList.add('open');
+    }
+    function closePgnModal() { document.getElementById('pgnModal').classList.remove('open'); }
+    function copyCurrentPgn() { safeCopyText(buildCurrentPgn(), document.getElementById('pgnInput'), document.getElementById('pgnCopyFeedback')); }
+    function applyCustomPgn() {
+      var raw = document.getElementById('pgnInput').value;
+      var stripped = '';
+      var inBracket = false, inBrace = false;
+      for (var i = 0; i < raw.length; i++) {
+        var ch = raw[i];
+        if (ch === '[') { inBracket = true; continue; }
+        if (ch === ']') { inBracket = false; continue; }
+        if (ch === '{') { inBrace = true; continue; }
+        if (ch === '}') { inBrace = false; continue; }
+        if (!inBracket && !inBrace) stripped += ch;
+      }
+      var tokens = stripped.split(' ').filter(Boolean);
+      var tempGame = new FastChess();
+      var newStack = [{ fen: START_FEN, move: null, classification: null, evalWhiteCp: 20, whiteWin: 52, lockedResult: null }];
+
+      for (var t = 0; t < tokens.length; t++) {
+        var tok = tokens[t].trim();
+        if (!tok) continue;
+        if (tok === '*' || tok === '1-0' || tok === '0-1' || tok === '1/2-1/2') break;
+        var dotIdx = tok.lastIndexOf('.');
+        var cleanTok = dotIdx !== -1 ? tok.slice(dotIdx + 1) : tok;
+        if (!cleanTok) continue;
+        var mv = tempGame.moveSan(cleanTok);
+        if (!mv) break;
+        newStack.push({ fen: tempGame.fen(), move: mv, classification: 'best', evalWhiteCp: 20, whiteWin: 52, lockedResult: null });
+      }
+
+      if (newStack.length <= 1) { alert('Notasi PGN tidak terbaca atau kosong.'); return; }
+      game = tempGame;
+      historyStack = newStack;
+      historyIndex = newStack.length - 1;
+      selectedSq = null;
+      legalTargets = [];
+      closePgnModal();
+      renderAll();
+      triggerLockedAnalysis();
+    }
+
+    function handleSquareTap(r, c) {
+      if (selectedSq) {
+        var targetMove = null;
+        for (var i = 0; i < legalTargets.length; i++) {
+          if (legalTargets[i].to.r === r && legalTargets[i].to.c === c) {
+            targetMove = legalTargets[i]; break;
+          }
+        }
+        if (targetMove) {
+          if (targetMove.promotion) { openPromoModal(targetMove.from, targetMove.to); return; }
+          executeUserMove({ from: targetMove.from, to: targetMove.to });
+          return;
+        }
+      }
+      var p = game.board[r][c];
+      if (p && p.color === game.turn) {
+        selectedSq = { r: r, c: c };
+        legalTargets = game.legalMoves(selectedSq);
+      } else {
+        selectedSq = null;
+        legalTargets = [];
+      }
+      renderBoard();
+    }
+
+    function openPromoModal(from, to) {
+      var modal = document.getElementById('promoModal');
+      var box = document.getElementById('promoChoices');
+      box.innerHTML = '';
+      var color = game.turn;
+      var types = ['q','r','b','n'];
+      for (var i = 0; i < 4; i++) {
+        (function(type) {
+          var btn = document.createElement('button');
+          btn.style.cssText = 'background:#12110f;border:1px solid #2c2924;border-radius:12px;padding:10px;font-size:28px;color:' + (color === 'w' ? '#fff' : '#a1a1aa');
+          btn.innerHTML = PIECE_HTML[color + type.toUpperCase()];
+          btn.onclick = function() { modal.classList.remove('open'); executeUserMove({ from: from, to: to, promotion: type }); };
+          box.appendChild(btn);
+        })(types[i]);
+      }
+      modal.classList.add('open');
+    }
+
+    function executeUserMove(spec) {
+      var prevEntry = historyStack[historyIndex];
+      var moverColor = game.turn;
+      var moved = game.move(spec);
+      if (!moved) return;
+      selectedSq = null;
+      legalTargets = [];
+
+      var lockedClass = null;
+      if (prevEntry.lockedResult) {
+        var matched = null;
+        for (var i = 0; i < prevEntry.lockedResult.top3.length; i++) {
+          if (prevEntry.lockedResult.top3[i].uci === moved.uci) { matched = prevEntry.lockedResult.top3[i]; break; }
+        }
+        if (matched && matched.preClass) lockedClass = matched.preClass;
+        else if (prevEntry.lockedResult.humanBlunder && prevEntry.lockedResult.humanBlunder.uci === moved.uci) {
+          lockedClass = prevEntry.lockedResult.humanBlunder.drop > 18 ? 'blunder' : 'mistake';
+        }
+      }
+
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      historyStack.push({ fen: game.fen(), move: moved, classification: lockedClass || 'best', evalWhiteCp: prevEntry.evalWhiteCp, whiteWin: prevEntry.whiteWin, lockedResult: null });
+      historyIndex = historyStack.length - 1;
+
+      renderAll();
+      triggerLockedAnalysis(prevEntry, moverColor, !!lockedClass);
+    }
+
+    function triggerLockedAnalysis(prevEntry, moverColor, alreadyClassified) {
+      var ticket = ++analysisTicket;
+      var snapshotFen = game.fen();
+      var snapshotIndex = historyIndex;
+      var legal = game.legalMoves();
+      var infoEl = document.getElementById('calcDepthInfo');
+
+      if (legal.length === 0) {
+        var cur = historyStack[snapshotIndex];
+        var isMate = game.inCheck();
+        cur.gameOver = isMate ? ('SEKAKMAT! ' + (game.turn === 'w' ? 'Hitam' : 'Putih') + ' Menang!') : 'REMIS (Stalemate)';
+        cur.evalWhiteCp = isMate ? (game.turn === 'w' ? -15000 : 15000) : 0;
+        cur.whiteWin = isMate ? (game.turn === 'w' ? 0 : 100) : 50;
+        infoEl.textContent = isMate ? 'Sekakmat!' : 'Remis';
+        renderAll();
+        return;
+      }
+
+      infoEl.textContent = 'Menghitung...';
+
+      queryStockfish(snapshotFen, thinkTimeMs).then(function(rawLines) {
+        if (ticket !== analysisTicket || historyIndex !== snapshotIndex) return;
+
+        if (!rawLines || rawLines.length === 0) {
+          rawLines = fallbackSearch(game, Math.min(thinkTimeMs, 700));
+        }
+
+        var turnSign = game.turn === 'w' ? 1 : -1;
+        var recentMoves = historyStack.slice(Math.max(1, snapshotIndex - 3), snapshotIndex + 1).map(function(h) { return h.move; });
+        var seenFens = {};
+        for (var s = 0; s <= snapshotIndex; s++) {
+          seenFens[historyStack[s].fen.split(' ').slice(0, 4).join(' ')] = true;
+        }
+
+        var topCandidates = [];
+        for (var i = 0; i < rawLines.length; i++) {
+          var l = rawLines[i];
+          var moveObj = null;
+          for (var j = 0; j < legal.length; j++) {
+            if (legal[j].uci === l.uci) { moveObj = legal[j]; break; }
+          }
+          if (moveObj && !topCandidates.some(function(x) { return x.uci === l.uci; })) {
+            topCandidates.push({ uci: l.uci, moveObj: moveObj, cp: l.cp, mate: l.mate, depth: l.depth, pvUci: l.pvUci || [l.uci] });
+          }
+        }
+
+        topCandidates.sort(function(a, b) {
+          if (a.mate !== null && a.mate > 0 && (b.mate === null || b.mate <= 0)) return -1;
+          if (b.mate !== null && b.mate > 0 && (a.mate === null || a.mate <= 0)) return 1;
+          if (a.mate !== null && a.mate > 0 && b.mate !== null && b.mate > 0) return a.mate - b.mate;
+          return b.cp - a.cp;
+        });
+
+        var topEngineCp = topCandidates[0] ? topCandidates[0].cp : 0;
+        var hasForcedMate = topCandidates[0] && topCandidates[0].mate !== null && topCandidates[0].mate > 0;
+        var isBehind = topEngineCp < -50;
+
+        if (!hasForcedMate && topCandidates.length > 1) {
+          if (isBehind) {
+            var competitive = topCandidates.filter(function(c) { return (topEngineCp - c.cp) <= 22; });
+            if (competitive.length > 1) {
+              competitive.sort(function(a, b) { return (b.cp + getCounterAttackBias(game, b.moveObj, topEngineCp)) - (a.cp + getCounterAttackBias(game, a.moveObj, topEngineCp)); });
+              var chosenB = competitive[0];
+              var restB = topCandidates.filter(function(c) { return c.uci !== chosenB.uci; });
+              topCandidates = [chosenB].concat(restB);
+            }
+          } else if (humanGmMode) {
+            var ultraSafe = topCandidates.filter(function(c) { return (topEngineCp - c.cp) <= 4; });
+            if (ultraSafe.length > 1) {
+              ultraSafe.sort(function(a, b) { return (b.cp + scoreHumanNaturalness(game, b.moveObj, recentMoves, seenFens) * 0.15) - (a.cp + scoreHumanNaturalness(game, a.moveObj, recentMoves, seenFens) * 0.15); });
+              var chosenH = ultraSafe[0];
+              var restH = topCandidates.filter(function(c) { return c.uci !== chosenH.uci; });
+              topCandidates = [chosenH].concat(restH);
+            }
+          }
+        }
+
+        var bestWhiteCp = (topCandidates[0] ? topCandidates[0].cp : 0) * turnSign;
+        var bestWhiteWin = cpToWinPercentage(bestWhiteCp);
+
+        var safeAlternatives = topCandidates.slice(1).filter(function(c) { return (topEngineCp - c.cp) <= 35 || (c.mate !== null && c.mate > 0); });
+        var top3 = [topCandidates[0]].concat(safeAlternatives.slice(0, 2)).filter(Boolean);
+
+        top3.forEach(function(cand, idx) {
+          var wCp = cand.cp * turnSign;
+          var wWin = cpToWinPercentage(wCp);
+          var drop = game.turn === 'w' ? (bestWhiteWin - wWin) : (wWin - bestWhiteWin);
+          cand.whiteCp = wCp;
+          cand.whiteWin = wWin;
+          cand.sideWin = game.turn === 'w' ? wWin : (100 - wWin);
+          if (idx === 0) cand.preClass = (topCandidates.length > 1 && (topEngineCp - topCandidates[1].cp) > 150) ? 'great' : 'best';
+          else cand.preClass = drop <= 3 ? 'good' : 'inaccuracy';
+        });
+
+        var curEntry = historyStack[snapshotIndex];
+        curEntry.evalWhiteCp = bestWhiteCp;
+        curEntry.whiteWin = bestWhiteWin;
+        curEntry.bestMate = topCandidates[0] ? topCandidates[0].mate : null;
+
+        if (prevEntry && curEntry.move && !alreadyClassified) {
+          var prevFav = moverColor === 'w' ? prevEntry.whiteWin : (100 - prevEntry.whiteWin);
+          var afterFav = moverColor === 'w' ? bestWhiteWin : (100 - bestWhiteWin);
+          var loss = prevFav - afterFav;
+          if (loss <= 2) curEntry.classification = 'best';
+          else if (loss <= 5) curEntry.classification = 'good';
+          else if (loss <= 11) curEntry.classification = 'inaccuracy';
+          else if (loss <= 20) curEntry.classification = 'mistake';
+          else curEntry.classification = 'blunder';
+        }
+
+        var humanBlunder = selectInstantHumanBlunder(game, top3.map(function(x) { return x.uci; }), bestWhiteWin);
+
+        curEntry.lockedResult = {
+          top3: top3,
+          humanBlunder: humanBlunder,
+          depth: topCandidates[0] ? topCandidates[0].depth : 12
+        };
+        infoEl.textContent = 'Terkunci - Depth ' + curEntry.lockedResult.depth;
+        renderAll();
+      });
+    }
+
+    function syncBoardSize() {
+      var boardEl = document.getElementById('chess-board');
+      if (!boardEl) return;
+      var w = boardEl.offsetWidth || (window.innerWidth - 54);
+      if (w > 0) boardEl.style.height = w + 'px';
+    }
+
+    function renderAll() {
+      syncBoardSize();
+      renderBoard();
+      renderEvalAndBanner();
+      renderHistoryStrip();
+      renderStats();
+      renderPvList();
+    }
+
+    function renderBoard() {
+      var grid = document.getElementById('squaresGrid');
+      var badgeLayer = document.getElementById('badgeLayer');
+      if (!grid) return;
+      grid.innerHTML = '';
+      if (badgeLayer) badgeLayer.innerHTML = '';
+
+      var curEntry = historyStack[historyIndex];
+      var lastMove = curEntry.move;
+      var inCheck = game.inCheck();
+      var kingSq = inCheck ? game.findKing(game.turn) : null;
+
+      for (var rowIdx = 0; rowIdx < 8; rowIdx++) {
+        var rowDiv = document.createElement('div');
+        rowDiv.className = 'board-row';
+        for (var colIdx = 0; colIdx < 8; colIdx++) {
+          (function(r, c, ri, ci) {
+            var isLight = (r + c) % 2 === 0;
+            var sqDiv = document.createElement('div');
+            sqDiv.className = 'square ' + (isLight ? 'square-light' : 'square-dark');
+            if (selectedSq && selectedSq.r === r && selectedSq.c === c) sqDiv.classList.add('square-selected');
+            if (lastMove) {
+              if (lastMove.from.r === r && lastMove.from.c === c) sqDiv.classList.add('square-last-from');
+              if (lastMove.to.r === r && lastMove.to.c === c) sqDiv.classList.add('square-last-to');
+            }
+            if (kingSq && kingSq.r === r && kingSq.c === c) sqDiv.classList.add('square-check');
+
+            sqDiv.onclick = function() { handleSquareTap(r, c); };
+
+            if (ci === 0) {
+              var rk = document.createElement('span');
+              rk.className = 'coord-rank';
+              rk.style.color = isLight ? '#739552' : '#ebecd0';
+              rk.textContent = 8 - r;
+              sqDiv.appendChild(rk);
+            }
+            if (ri === 7) {
+              var fl = document.createElement('span');
+              fl.className = 'coord-file';
+              fl.style.color = isLight ? '#739552' : '#ebecd0';
+              fl.textContent = FILES[c];
+              sqDiv.appendChild(fl);
+            }
+
+            var piece = game.board[r][c];
+            if (piece) {
+              var pSpan = document.createElement('span');
+              pSpan.className = 'piece-char ' + (piece.color === 'w' ? 'piece-white' : 'piece-black');
+              pSpan.innerHTML = PIECE_HTML[piece.color + piece.type.toUpperCase()];
+              sqDiv.appendChild(pSpan);
+            }
+
+            if (legalTargets.some(function(m) { return m.to.r === r && m.to.c === c; })) {
+              var ind = document.createElement('div');
+              ind.className = piece ? 'capture-ring' : 'legal-dot';
+              sqDiv.appendChild(ind);
+            }
+
+            if (lastMove && lastMove.to.r === r && lastMove.to.c === c && curEntry.classification) {
+              var meta = CLASS_META[curEntry.classification];
+              var badge = document.createElement('div');
+              badge.className = 'move-class-badge';
+              badge.style.backgroundColor = meta.color;
+              badge.textContent = meta.symbol;
+              sqDiv.appendChild(badge);
+            }
+            rowDiv.appendChild(sqDiv);
+          })(flipped ? 7 - rowIdx : rowIdx, flipped ? 7 - colIdx : colIdx, rowIdx, colIdx);
+        }
+        grid.appendChild(rowDiv);
+      }
+
+      if (curEntry.lockedResult) drawLockedArrows(curEntry.lockedResult);
+      else clearArrows();
+    }
+
+    function clearArrows() {
+      var svg = document.getElementById('arrowOverlay');
+      var bl = document.getElementById('badgeLayer');
+      if (svg) svg.innerHTML = '';
+      if (bl) bl.innerHTML = '';
+    }
+
+    function drawLockedArrows(locked) {
+      var svg = document.getElementById('arrowOverlay');
+      var badgeLayer = document.getElementById('badgeLayer');
+      if (!svg || !badgeLayer) return;
+      svg.innerHTML = '';
+      badgeLayer.innerHTML = '';
+      var arrows = [];
+
+      var styles = [
+        { color: '#22c55e', tag: 'BEST' },
+        { color: '#3b82f6', tag: 'HUMAN 1' },
+        { color: '#a855f7', tag: 'HUMAN 2' }
+      ];
+
+      locked.top3.forEach(function(item, i) {
+        var isMate = item.mate !== null && item.mate > 0;
+        var lbl = isMate ? ('MATE IN ' + item.mate) : (styles[i].tag + ' ' + item.sideWin + '%');
+        arrows.push({ moveObj: item.moveObj, color: styles[i].color, label: lbl, dashed: false, rank: i + 1 });
+      });
+
+      if (locked.humanBlunder) {
+        var hb = locked.humanBlunder;
+        var isSevere = hb.drop > 18;
+        var sideBlunderWin = game.turn === 'w' ? hb.wWin : (100 - hb.wWin);
+        arrows.push({
+          moveObj: hb.moveObj,
+          color: isSevere ? '#ef4444' : '#f59e0b',
+          label: 'BLUNDER ' + sideBlunderWin + '%',
+          dashed: true,
+          rank: 4
+        });
+      }
+
+      var defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      arrows.forEach(function(ar, idx) {
+        var marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+        marker.setAttribute('id', 'arrowhead-' + idx);
+        marker.setAttribute('markerWidth', '4');
+        marker.setAttribute('markerHeight', '4');
+        marker.setAttribute('refX', '2.3');
+        marker.setAttribute('refY', '2');
+        marker.setAttribute('orient', 'auto');
+        var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', '0 0, 4 2, 0 4');
+        poly.setAttribute('fill', ar.color);
+        marker.appendChild(poly);
+        defs.appendChild(marker);
+      });
+      svg.appendChild(defs);
+
+      var usedTargets = {};
+      arrows.forEach(function(ar, idx) {
+        var fr = flipped ? 7 - ar.moveObj.from.r : ar.moveObj.from.r;
+        var fc = flipped ? 7 - ar.moveObj.from.c : ar.moveObj.from.c;
+        var tr = flipped ? 7 - ar.moveObj.to.r : ar.moveObj.to.r;
+        var tc = flipped ? 7 - ar.moveObj.to.c : ar.moveObj.to.c;
+        var x1 = fc * 100 + 50, y1 = fr * 100 + 50, x2 = tc * 100 + 50, y2 = tr * 100 + 50;
+        var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1 + (dx / len) * 18);
+        line.setAttribute('y1', y1 + (dy / len) * 18);
+        line.setAttribute('x2', x2 - (dx / len) * 24);
+        line.setAttribute('y2', y2 - (dy / len) * 24);
+        line.setAttribute('stroke', ar.color);
+        line.setAttribute('stroke-width', ar.rank === 1 ? '17' : '12');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('opacity', ar.rank === 1 ? '0.95' : '0.86');
+        if (ar.dashed) line.setAttribute('stroke-dasharray', '18 14');
+        line.setAttribute('marker-end', 'url(#arrowhead-' + idx + ')');
+        svg.appendChild(line);
+
+        var targetKey = tr + ',' + tc;
+        var offsetCount = usedTargets[targetKey] || 0;
+        usedTargets[targetKey] = offsetCount + 1;
+        var pill = document.createElement('div');
+        pill.style.cssText = 'position:absolute;left:' + ((x2 / 800) * 100) + '%;top:' + Math.max(4, Math.min(92, (y2 / 800) * 100 - 4 + offsetCount * 6.5)) + '%;transform:translate(-50%,-50%);background:' + ar.color + ';color:#09090b;font-size:8.5px;font-weight:900;padding:1.5px 5px;border-radius:9999px;border:1.5px solid #12110f;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,0.75)';
+        pill.textContent = ar.label;
+        badgeLayer.appendChild(pill);
+      });
+    }
+
+    function renderEvalAndBanner() {
+      var cur = historyStack[historyIndex];
+      var whiteWin = cur.whiteWin;
+      var blackWin = 100 - whiteWin;
+      document.getElementById('whiteWinText').textContent = 'Putih ' + whiteWin + '%';
+      document.getElementById('blackWinText').textContent = blackWin + '% Hitam';
+      document.getElementById('evalScoreText').textContent = formatEvalScore(cur.evalWhiteCp, cur.bestMate);
+      document.getElementById('whiteBarFill').style.width = whiteWin + '%';
+      document.getElementById('evalVerticalFill').style.height = whiteWin + '%';
+      document.getElementById('evalTopLabel').textContent = blackWin;
+      document.getElementById('evalBottomLabel').textContent = whiteWin;
+      document.getElementById('evalBadge').textContent = (game.turn === 'w' ? whiteWin : blackWin) + '%';
+      var turnBadge = document.getElementById('turnBadge');
+      turnBadge.textContent = game.turn === 'w' ? 'Putih' : 'Hitam';
+      turnBadge.className = game.turn === 'w' ? 'turn-badge' : 'turn-badge black';
+
+      var iconEl = document.getElementById('reviewIcon'), titleEl = document.getElementById('reviewTitle'), sanEl = document.getElementById('reviewMoveSan'), descEl = document.getElementById('reviewDesc');
+      if (cur.gameOver) {
+        iconEl.textContent = '#'; iconEl.style.backgroundColor = '#10b981'; iconEl.style.color = '#ffffff';
+        titleEl.textContent = cur.gameOver;
+        sanEl.textContent = cur.move ? cur.move.san : 'END';
+        sanEl.classList.remove('hidden');
+        descEl.textContent = 'Tekan Reset untuk memulai pertandingan baru.';
+      } else if (!cur.move) {
+        iconEl.textContent = '*'; iconEl.style.backgroundColor = '#27272a'; iconEl.style.color = '#e4e4e7';
+        titleEl.textContent = 'Posisi Siap Dianalisis'; sanEl.classList.add('hidden');
+        descEl.textContent = 'Giliran ' + (game.turn === 'w' ? 'Putih' : 'Hitam') + ' melangkah...';
+      } else {
+        var meta = CLASS_META[cur.classification || 'best'];
+        iconEl.textContent = meta.symbol; iconEl.style.backgroundColor = meta.color; iconEl.style.color = '#ffffff';
+        titleEl.textContent = meta.label; sanEl.textContent = cur.move.san; sanEl.classList.remove('hidden'); descEl.textContent = meta.desc;
+      }
+      document.getElementById('btnUndo').disabled = historyIndex <= 0;
+      document.getElementById('btnRedo').disabled = historyIndex >= historyStack.length - 1;
+    }
+
+    function renderHistoryStrip() {
+      var strip = document.getElementById('moveHistoryStrip');
+      if (historyStack.length <= 1) { strip.innerHTML = '<span style="font-size:11px;color:#71717a;font-style:italic">Ketuk bidak untuk mulai melangkah...</span>'; return; }
+      strip.innerHTML = '';
+      for (var i = 1; i < historyStack.length; i++) {
+        (function(idx) {
+          var item = historyStack[idx];
+          var meta = CLASS_META[item.classification || 'best'];
+          var btn = document.createElement('button');
+          btn.className = 'hist-chip' + (idx === historyIndex ? ' active' : '');
+          btn.innerHTML = '<span>' + (idx % 2 === 1 ? (Math.ceil(idx / 2) + '.') : '') + item.move.san + '</span><span style="color:' + meta.color + ';font-weight:900">' + meta.symbol + '</span>';
+          btn.onclick = function() { historyIndex = idx; game.load(historyStack[idx].fen); selectedSq = null; legalTargets = []; renderAll(); };
+          strip.appendChild(btn);
+        })(i);
+      }
+      strip.scrollLeft = strip.scrollWidth;
+    }
+
+    function renderStats() {
+      var wCounts = { brilliant:0, great:0, best:0, good:0, inaccuracy:0, mistake:0, blunder:0 };
+      var bCounts = { brilliant:0, great:0, best:0, good:0, inaccuracy:0, mistake:0, blunder:0 };
+      for (var i = 1; i < historyStack.length; i++) {
+        var c = historyStack[i].classification || 'best';
+        if (i % 2 === 1) wCounts[c]++; else bCounts[c]++;
+      }
+      function renderRow(id, counts) {
+        document.getElementById(id).innerHTML = Object.keys(CLASS_META).map(function(k) {
+          return '<span class="stat-pill" style="color:' + CLASS_META[k].color + '">' + CLASS_META[k].symbol + ' ' + counts[k] + '</span>';
+        }).join('');
+      }
+      renderRow('whiteStatsRow', wCounts);
+      renderRow('blackStatsRow', bCounts);
+      var wMat = 0, bMat = 0;
+      for (var r = 0; r < 8; r++) for (var col = 0; col < 8; col++) {
+        var p = game.board[r][col];
+        if (p && p.type !== 'k') { if (p.color === 'w') wMat += PIECE_VALUES[p.type] / 100; else bMat += PIECE_VALUES[p.type] / 100; }
+      }
+      var diff = Math.round(wMat - bMat);
+      document.getElementById('whiteMaterialDiff').textContent = diff > 0 ? ('+' + diff) : '';
+      document.getElementById('blackMaterialDiff').textContent = diff < 0 ? ('+' + Math.abs(diff)) : '';
+    }
+
+    function renderPvList() {
+      var pvList = document.getElementById('pvList');
+      var cur = historyStack[historyIndex];
+      if (!cur.lockedResult) { pvList.innerHTML = '<div style="font-size:11px;color:#71717a">Menunggu evaluasi...</div>'; return; }
+      var top3 = cur.lockedResult.top3;
+      var humanBlunder = cur.lockedResult.humanBlunder;
+      var dotColors = ['#22c55e', '#3b82f6', '#a855f7'];
+      var rankLabels = ['BEST', 'HUMAN 1', 'HUMAN 2'];
+      var html = top3.map(function(item, idx) {
+        var meta = CLASS_META[item.preClass];
+        var isMate = item.mate !== null && item.mate > 0;
+        var badgeText = isMate ? ('MATE IN ' + item.mate) : (idx === 0 && humanGmMode ? 'BEST Human-GM' : rankLabels[idx]);
+        var badgeStyle = idx === 0
+          ? 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35)'
+          : 'background:rgba(14,165,233,0.16);color:#7dd3fc;border:1px solid rgba(14,165,233,0.35)';
+        return '<div class="pv-row"><div class="pv-row-left"><span class="pv-dot" style="background:' + dotColors[idx] + '"></span><span style="font-weight:900;color:' + meta.color + '">' + meta.symbol + '</span><span style="font-weight:800;color:#f4f4f5">' + item.sideWin + '%</span><span style="font-weight:700;color:#d4d4d8">' + item.moveObj.san + '</span></div><span class="pv-tag" style="' + badgeStyle + '">' + badgeText + '</span></div>';
+      }).join('');
+      if (humanBlunder) {
+        var isSevere = humanBlunder.drop > 18;
+        var sideBlunderWin = game.turn === 'w' ? humanBlunder.wWin : (100 - humanBlunder.wWin);
+        html += '<div class="pv-row" style="border-color:rgba(245,158,11,0.35)"><div class="pv-row-left"><span class="pv-dot" style="background:' + (isSevere ? '#ef4444' : '#fbbf24') + '"></span><span style="font-weight:900;color:' + (isSevere ? '#f87171' : '#fbbf24') + '">' + (isSevere ? '??' : '?') + '</span><span style="font-weight:800;color:#e4e4e7">' + sideBlunderWin + '%</span><span style="font-weight:700;color:#d4d4d8">' + humanBlunder.moveObj.san + '</span></div><span class="pv-tag" style="background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.35)">HUMAN BLUNDER</span></div>';
+      }
+      pvList.innerHTML = html;
+    }
+
+    renderAll();
+    setTimeout(function() {
+      triggerLockedAnalysis();
+      initStockfishSafe();
+    }, 50);
+    window.addEventListener('resize', syncBoardSize);
+  </script>
+</body>
+</html>
